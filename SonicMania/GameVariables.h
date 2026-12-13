@@ -301,6 +301,8 @@ extern GlobalVariables *globals;
 // sonicmania-mobile: the game reports a live Start skip point to the engine (SetVideoSetting), every frame it is live, so a host whose
 // Start opens its own pause can offer a skip button (the engine's SM_ReportSkip / SM_SKIP_*)
 #define SM_VIDEOSETTING_SKIP (0x5C05)
+// sonicmania-mobile: a boss fight runs (SetVideoSetting 1 / 0), told from the boss music by Music.c; the engine's SM_ReportBoss
+#define SM_VIDEOSETTING_BOSS (0x5C06)
 enum SMSkipKind { SM_SKIP_NONE, SM_SKIP_CUTSCENE, SM_SKIP_RESULTS, SM_SKIP_CREDITS };
 
 // used mainly for cutscenes

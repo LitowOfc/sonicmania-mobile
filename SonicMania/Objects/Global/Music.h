@@ -102,6 +102,7 @@ void Music_Serialize(void);
 // Adds a new music track
 void Music_SetMusicTrack(const char *path, uint8 track, uint32 loopPoint);
 // stops the currently playing music stream
+void Music_ReportBoss(uint8 trackID);
 void Music_Stop(void);
 // pauses the currently playing music stream
 void Music_Pause(void);

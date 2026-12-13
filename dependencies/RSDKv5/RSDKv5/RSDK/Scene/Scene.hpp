@@ -206,6 +206,13 @@ bool32 SM_InPlay();
 // live; the engine takes the frame's report when it reads input, so a point that stops reporting is gone a frame later.
 // SM_Skip() then gives the game one Start press (controllers ANY and P1) on the next frame, past the host pause's Start filter.
 // Kinds (the game's SM_SKIP_*): 0 none, 1 a cutscene, 2 the act results tally, 3 the credits.
+// "Allow zoom out in boss fights": the game reports a boss fight with SetVideoSetting(0x5C06, 1 / 0) when its music says so (its
+// Music_PlayTrack / Music_TransitionTrack with a boss track, ended by any other track or a fade out; a scene load ends it). While a
+// fight runs and the zoom is not allowed, the level shows at 240 lines whatever zoom was asked for; the asked level comes back after.
+// The engine's default is allowed (an embedding host turns it off with SM_SetBossZoom(0)).
+void SM_SetBossZoom(int32 allow);
+void SM_ReportBoss(int32 active);
+int32 SM_BossZoomHeld(); // a boss fight runs and the zoom is held for it
 void SM_ReportSkip(int32 kind);
 int32 SM_SkipKind();
 void SM_Skip();

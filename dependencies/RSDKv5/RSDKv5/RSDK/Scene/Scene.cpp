@@ -53,6 +53,23 @@ static int32 smMenuWinW = 0, smMenuWinH = 0, smGameWinW = 0, smGameWinH = 0;
 int32 RSDK::smMenuActive = 0;
 int32 RSDK::smHostPause  = 0;
 void RSDK::SM_SetHostPause(int32 on) { smHostPause = on ? 1 : 0; }
+static volatile int32 smBossActive = 0;        // the game's boss fight flag (SetVideoSetting 0x5C06)
+static volatile int32 smBossZoomAllowed = 1;   // 0: the level shows at 240 lines in a boss fight
+static volatile int32 smBossPending = 0;       // the fight flag changed: the screen size is looked at again on the next frame
+void RSDK::SM_SetBossZoom(int32 allow)
+{
+    smBossZoomAllowed = allow ? 1 : 0;
+    smBossPending     = 1;
+}
+void RSDK::SM_ReportBoss(int32 active)
+{
+    active = active ? 1 : 0;
+    if (active != smBossActive) {
+        smBossActive  = active;
+        smBossPending = 1; // not resized from inside an object update: SM_PollZoom does it between frames
+    }
+}
+int32 RSDK::SM_BossZoomHeld() { return smBossActive && !smBossZoomAllowed; }
 static int32 smSkipReport = 0;           // the highest kind the game reported since the last input frame
 static volatile int32 smSkipLive = 0;    // the last full frame's report (read by the host thread)
 static volatile int32 smSkipPending = 0; // the host asked for a skip
@@ -110,6 +127,10 @@ void RSDK::SM_SetGameWindow(int32 winW, int32 winH)
 }
 void RSDK::SM_PollZoom()
 {
+    if (smBossPending) {
+        smBossPending = 0;
+        SM_ApplySceneZoom();
+    }
     if (smMenuPending) {
         smMenuPending = 0;
         SM_ApplySceneZoom();
@@ -145,7 +166,7 @@ void RSDK::SM_ApplySceneZoom()
     const char *cat = sceneInfo.listCategory[sceneInfo.activeCategory].name;
     bool32 level    = !strcmp(cat, "Mania Mode") || !strcmp(cat, "Encore Mode");
     smInLevel       = level;
-    int32 h         = level ? smZoomLines : SCREEN_YSIZE;
+    int32 h         = level ? (SM_BossZoomHeld() ? SCREEN_YSIZE : smZoomLines) : SCREEN_YSIZE;
     int32 w         = ((smBaseW * h / SCREEN_YSIZE) + 3) & ~3;
     if (w > SCREEN_XMAX) w = SCREEN_XMAX;
 
@@ -191,6 +212,7 @@ void RSDK::SM_ApplySceneZoom()
 
 void RSDK::LoadSceneFolder()
 {
+    smBossActive = 0; // a new scene is never in a boss fight yet (the game reports it again)
     SM_ApplySceneZoom();
 #if RETRO_PLATFORM == RETRO_ANDROID
     ShowLoadingIcon();
