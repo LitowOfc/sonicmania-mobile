@@ -240,6 +240,8 @@ void RSDK::ProcessInput()
     RSDK::SKU::HandleSpecialKeys();
 #endif
 
+    bool32 skipPress = SM_PollSkip(); // sonicmania-mobile: one Start press for the host's skip button
+
     for (int32 c = 0; c <= PLAYER_COUNT; ++c) {
         if (c <= 0 || inputSlots[c - 1] != INPUT_UNASSIGNED) {
             InputState *cont[] = {
@@ -264,6 +266,10 @@ void RSDK::ProcessInput()
 
             if (smHostPause && SM_InPlay()) { // sonicmania-mobile: the host's pause screen takes Start in a stage
                 controller[c].keyStart.press = false;
+                controller[c].keyStart.down  = false;
+            }
+            if (skipPress && c <= CONT_P1) { // sonicmania-mobile: the host's skip button (SM_Skip), past the filter above
+                controller[c].keyStart.press = true;
                 controller[c].keyStart.down  = false;
             }
 

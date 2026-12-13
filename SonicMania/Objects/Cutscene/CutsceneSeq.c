@@ -15,6 +15,10 @@ void CutsceneSeq_Update(void)
     RSDK_THIS(CutsceneSeq);
 
     CutsceneSeq_CheckSkip(self->skipType, self, self->skipCallback);
+
+    // sonicmania-mobile: tell the host Start would skip this cutscene now (its skip button; see SM_ReportSkip in the engine)
+    if (self->skipType && (SceneInfo->state & ENGINESTATE_REGULAR))
+        RSDK.SetVideoSetting(SM_VIDEOSETTING_SKIP, SM_SKIP_CUTSCENE);
 #endif
 }
 

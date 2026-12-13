@@ -21,6 +21,7 @@ void CreditsSetup_StaticUpdate(void)
         EntityFXFade *fade = CreditsSetup->fxFade;
 
         if (!CreditsSetup->skipped) {
+            RSDK.SetVideoSetting(SM_VIDEOSETTING_SKIP, SM_SKIP_CREDITS); // sonicmania-mobile: the host's skip button
             // Check if we should play the next track
             if (!RSDK.ChannelActive(0))
                 Music_PlayTrack(++CreditsSetup->creditsTrack);

@@ -670,6 +670,8 @@ void ActClear_State_ScoreShownDelay(void)
 {
     RSDK_THIS(ActClear);
 
+    if (self->timer < 119)
+        RSDK.SetVideoSetting(SM_VIDEOSETTING_SKIP, SM_SKIP_RESULTS); // sonicmania-mobile: the host's skip button
     if (SM_SkipPressed() && self->timer < 119) {
         self->timer  = 119;
         sm_skipTally = true;
@@ -686,6 +688,9 @@ void ActClear_State_ScoreShownDelay(void)
 void ActClear_State_TallyScore(void)
 {
     RSDK_THIS(ActClear);
+
+    if (self->timeBonus > 0 || self->ringBonus > 0 || self->coolBonus > 0)
+        RSDK.SetVideoSetting(SM_VIDEOSETTING_SKIP, SM_SKIP_RESULTS); // sonicmania-mobile: the host's skip button
 
     EntityPlayer *player = self->targetPlayer;
 
@@ -734,6 +739,8 @@ void ActClear_State_SaveGameProgress(void)
 {
     RSDK_THIS(ActClear);
 
+    if (self->timer < 119)
+        RSDK.SetVideoSetting(SM_VIDEOSETTING_SKIP, SM_SKIP_RESULTS); // sonicmania-mobile: the host's skip button
     if (SM_SkipPressed() && self->timer < 119)
         self->timer = 119;
 

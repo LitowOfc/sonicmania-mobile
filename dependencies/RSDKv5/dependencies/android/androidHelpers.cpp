@@ -318,6 +318,10 @@ JNIEXPORT jint JNICALL jnifuncN(nativeMenuActive, RSDK)
 JNIEXPORT void JNICALL jnifunc(nativeSetHostPause, RSDK, jboolean on) { RSDK::SM_SetHostPause(on ? 1 : 0); }
 // a stage is running: an act, a special stage or a bonus stage (nativeInLevel: acts only)
 JNIEXPORT jboolean JNICALL jnifuncN(nativeInPlay, RSDK) { return RSDK::SM_InPlay() ? JNI_TRUE : JNI_FALSE; }
+// sonicmania-mobile: what Start would skip now (0 nothing, 1 a cutscene, 2 the act results, 3 the credits), for a skip button while the
+// host's pause takes Start; nativeSkip gives the game that one Start press (never the host pause)
+JNIEXPORT jint JNICALL jnifuncN(nativeSkipKind, RSDK) { return RSDK::SM_SkipKind(); }
+JNIEXPORT void JNICALL jnifuncN(nativeSkip, RSDK) { RSDK::SM_Skip(); }
 JNIEXPORT jboolean JNICALL jnifuncN(nativeInLevel, RSDK) { return RSDK::smInLevel ? JNI_TRUE : JNI_FALSE; }
 // sonicmania-mobile (#37): the menus (and the title screen) take the taps that miss the landscape on-screen controls
 JNIEXPORT jboolean JNICALL jnifuncN(nativeMenuTouch, RSDK)

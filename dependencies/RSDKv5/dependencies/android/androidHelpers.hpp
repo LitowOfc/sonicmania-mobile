@@ -61,6 +61,8 @@ extern "C" JNIEXPORT jint JNICALL jnifuncN(nativeMenuActive, RSDK);
 extern "C" JNIEXPORT jboolean JNICALL jnifuncN(nativeInLevel, RSDK);
 extern "C" JNIEXPORT jboolean JNICALL jnifuncN(nativeInPlay, RSDK);
 extern "C" JNIEXPORT void JNICALL jnifunc(nativeSetHostPause, RSDK, jboolean on);
+extern "C" JNIEXPORT jint JNICALL jnifuncN(nativeSkipKind, RSDK);
+extern "C" JNIEXPORT void JNICALL jnifuncN(nativeSkip, RSDK);
 extern "C" JNIEXPORT jboolean JNICALL jnifuncN(nativeMenuTouch, RSDK);
 extern "C" JNIEXPORT jboolean JNICALL jnifunc(nativeMapPause, RSDK, jboolean pause);
 extern "C" JNIEXPORT jstring JNICALL jnifuncN(nativeMapInfo, RSDK);
