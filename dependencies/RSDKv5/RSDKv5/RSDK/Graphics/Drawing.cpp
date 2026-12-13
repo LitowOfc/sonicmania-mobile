@@ -415,6 +415,7 @@ int32 RSDK::GetVideoSetting(int32 id)
 {
     switch (id) {
         case 0x5C01: return smLooseCamera; // sonicmania-mobile: loose vertical camera
+        case 0x5C07: return smFlightCancel; // sonicmania-mobile: Down + Jump ends Tails' flight
         case 0x5C03: return smNoFlightAssist; // sonicmania-mobile: sidekick flight assist off (-1 = not set)
         case VIDEOSETTING_WINDOWED: return videoSettings.windowed;
         case VIDEOSETTING_BORDERED: return videoSettings.bordered;
@@ -454,6 +455,7 @@ void RSDK::SetVideoSetting(int32 id, int32 value)
     bool32 boolVal = value;
     switch (id) {
         case 0x5C04: smEmeralds = value; return; // sonicmania-mobile: the game's collected chaos emeralds
+        case 0x5C07: smFlightCancel = value ? 1 : 0; return; // sonicmania-mobile: flight cancel
         case 0x5C06: SM_ReportBoss(value); return; // sonicmania-mobile: a boss fight runs (the boss music is on)
         case 0x5C05: SM_ReportSkip(value); return; // sonicmania-mobile: a live Start skip point (SM_SKIP_*)
 

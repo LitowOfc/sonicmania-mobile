@@ -4622,9 +4622,26 @@ static bool32 Player_SidekickFlightOff(void)
     return live >= 0 ? live : globals->noSidekickFlight;
 }
 
+// sonicmania-mobile: flight cancel, an app option (GetVideoSetting 0x5C07, off by default): Down + Jump while a Tails you control flies
+static bool32 Player_FlightCancelOn(void) { return RSDK.GetVideoSetting(0x5C07) != 0; }
+
 void Player_State_TailsFlight(void)
 {
     RSDK_THIS(Player);
+
+    // flight cancel: drop out of the flight into the normal jump fall. jumpAbilityState stays 0, so he cannot start a new flight
+    // before he lands (as after any jump ability).
+    if (self->stateInput != Player_Input_P2_AI && Player_FlightCancelOn() && self->down && self->jumpPress) {
+        RSDK.SetSpriteAnimation(self->aniFrames, ANI_JUMP, &self->animator, false, 0);
+        self->jumpAbilityState = 0;
+        self->abilitySpeed     = 0;
+        self->abilityValue     = 0;
+        self->timer            = 0;
+        self->applyJumpCap     = false;
+        self->state            = Player_State_Air;
+        self->nextGroundState  = Player_State_Ground;
+        return;
+    }
 
     // switched off mid-flight: the AI sidekick stops flying (a carried leader is let go)
     if (self->stateInput == Player_Input_P2_AI && Player_SidekickFlightOff()) {
@@ -6263,7 +6280,10 @@ void Player_JumpAbility_Tails(void)
     // the leader); a Tails the player controls flies as usual. The stock fly-in when the sidekick falls behind is kept.
     bool32 flightOff = Player_SidekickFlightOff() && self->stateInput == Player_Input_P2_AI;
 
-    if (!flightOff && self->jumpPress && self->jumpAbilityState == 1
+    // flight cancel: Down + Jump is the cancel, so it does not start a flight
+    bool32 cancelHeld = self->stateInput != Player_Input_P2_AI && self->down && Player_FlightCancelOn();
+
+    if (!flightOff && !cancelHeld && self->jumpPress && self->jumpAbilityState == 1
         && (self->stateInput != Player_Input_P2_AI
             || (self->up
 #if MANIA_USE_PLUS

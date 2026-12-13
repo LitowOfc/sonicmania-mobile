@@ -26,7 +26,7 @@ target_link_options(${RETRO_TARGET} PRIVATE
     -sEXIT_RUNTIME=0
     -sFORCE_FILESYSTEM=1
     -sMODULARIZE=0
-    -sEXPORTED_FUNCTIONS=_main,_malloc,_free,_web_set_touchpad,_web_set_game_speed,_web_map_ready,_web_map_mute,_web_map_scenes,_web_map_load,_web_map_status,_web_map_info,_web_map_render,_web_map_render_mip,_web_map_sprite,_web_map_backdrop,_web_map_available,_web_map_pause,_web_map_player,_web_set_zoom,_web_set_loose_camera,_web_set_jump_volume,_web_set_music_volume,_web_get_emeralds,_web_set_no_flight_assist,_web_set_sfx_volume,_web_set_aspect
+    -sEXPORTED_FUNCTIONS=_main,_malloc,_free,_web_set_touchpad,_web_set_game_speed,_web_map_ready,_web_map_mute,_web_map_scenes,_web_map_load,_web_map_status,_web_map_info,_web_map_render,_web_map_render_mip,_web_map_sprite,_web_map_backdrop,_web_map_available,_web_map_pause,_web_map_player,_web_set_zoom,_web_set_loose_camera,_web_set_jump_volume,_web_set_music_volume,_web_get_emeralds,_web_set_no_flight_assist,_web_set_flight_cancel,_web_set_sfx_volume,_web_set_aspect
     -sEXPORTED_RUNTIME_METHODS=callMain,FS,IDBFS,UTF8ToString,HEAPU8
     -lidbfs.js
 )
