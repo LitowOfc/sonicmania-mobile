@@ -557,6 +557,7 @@ bool32 ERZStart_Cutscene_ReturnCamToSonic(EntityCutsceneSeq *host)
     }
     else if (host->timer - host->storedTimer == 60) {
         Music_TransitionTrack(TRACK_ERZBOSS, 0.0215);
+        RSDK.SetVideoSetting(SM_VIDEOSETTING_BOSS, true); // sonicmania-mobile: the final fight (its theme is the Super jingle's)
         return true;
     }
 

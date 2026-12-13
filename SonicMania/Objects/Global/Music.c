@@ -104,6 +104,27 @@ void Music_SetMusicTrack(const char *path, uint8 track, uint32 loopPoint)
     Music->trackLoops[track]         = loopPoint;
 }
 
+// sonicmania-mobile: the boss fight is told from the music. A boss track starts it (the miniboss, Heavy and Eggman themes); a jingle that
+// plays over the fight (invincibility, sneakers, super, drowning, 1up) leaves it as it is; any other track, or a fade out, ends it.
+// The engine holds the zoom at 1x while it runs and the zoom setting does not allow zoom there (SM_ReportBoss).
+void Music_ReportBoss(uint8 trackID)
+{
+    switch (trackID & 0xF) {
+        case TRACK_MINIBOSS:
+        case TRACK_HBHBOSS:
+        case TRACK_EGGMAN1:
+        case TRACK_EGGMAN2: RSDK.SetVideoSetting(SM_VIDEOSETTING_BOSS, true); break;
+
+        case TRACK_INVINCIBLE:
+        case TRACK_SNEAKERS:
+        case TRACK_SUPER:
+        case TRACK_DROWNING:
+        case TRACK_1UP: break;
+
+        default: RSDK.SetVideoSetting(SM_VIDEOSETTING_BOSS, false); break;
+    }
+}
+
 void Music_Stop(void) { RSDK.StopChannel(Music->channelID); }
 void Music_Pause(void) { RSDK.PauseChannel(Music->channelID); }
 void Music_Resume(void) { RSDK.ResumeChannel(Music->channelID); }
@@ -136,6 +157,7 @@ void Music_State_PlayOnLoad(void)
 void Music_PlayJingle(uint8 trackID)
 {
     trackID &= 0xF;
+    Music_ReportBoss(trackID);
 
 #if MANIA_USE_PLUS
     // remove any existing vers of this on the stack
@@ -259,6 +281,7 @@ void Music_PlayJingle(uint8 trackID)
 void Music_PlayTrack(uint8 trackID)
 {
     trackID &= 0xF;
+    Music_ReportBoss(trackID);
 
 #if MANIA_USE_PLUS
     if (trackID != TRACK_ACTCLEAR && Music_CheckMusicStack_Active()) {
@@ -590,6 +613,7 @@ void Music_ClearMusicStack(void)
 void Music_TransitionTrack(uint8 trackID, float fadeSpeed)
 {
     trackID &= 0xF;
+    Music_ReportBoss(trackID);
 
     EntityMusic *music = NULL;
 #if MANIA_USE_PLUS
@@ -636,6 +660,7 @@ void Music_TransitionTrack(uint8 trackID, float fadeSpeed)
 void Music_FadeOut(float fadeSpeed)
 {
     if (Music->activeTrack != TRACK_DROWNING) {
+        RSDK.SetVideoSetting(SM_VIDEOSETTING_BOSS, false); // sonicmania-mobile: the fight is over
         EntityMusic *music = RSDK_GET_ENTITY(SLOT_MUSIC, Music);
         RSDK.ResetEntity(music, Music->classID, NULL);
         music->state     = Music_State_StopOnFade;

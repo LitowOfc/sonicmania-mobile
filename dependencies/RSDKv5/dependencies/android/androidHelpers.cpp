@@ -299,6 +299,10 @@ JNIEXPORT void JNICALL jnifunc(nativeMapReturn, RSDK, jint category, jint pos) {
 
 // sonicmania-mobile: zoom changes apply right away (next engine frame)
 JNIEXPORT void JNICALL jnifunc(nativeSetZoom, RSDK, jint lines) { RSDK::SM_SetZoom(lines); }
+// "Allow zoom out in boss fights" (SM_SetBossZoom): 1 allowed (the engine's default), 0 the level is held at 240 lines in a boss fight;
+// nativeBossZoomHeld: a boss fight runs and the zoom is held for it (a host hides its zoom button)
+JNIEXPORT void JNICALL jnifunc(nativeSetBossZoom, RSDK, jint allow) { RSDK::SM_SetBossZoom(allow); }
+JNIEXPORT jint JNICALL jnifuncN(nativeBossZoomHeld, RSDK) { return RSDK::SM_BossZoomHeld(); }
 JNIEXPORT void JNICALL jnifunc(nativeSetLooseCamera, RSDK, jint on) { RSDK::SM_SetLooseCamera(on); }
 JNIEXPORT void JNICALL jnifunc(nativeSetJumpVolume, RSDK, jint percent) { RSDK::SM_SetJumpVolume(percent); }
 JNIEXPORT jint JNICALL jnifuncN(nativeGetEmeralds, RSDK) { return RSDK::smEmeralds; }
