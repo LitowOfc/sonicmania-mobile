@@ -72,6 +72,7 @@ typedef struct {
 #define SAVEGAME_SETUP_VALID(v)   (((v) & 0xFF000000) == SAVEGAME_SETUP_MAGIC && SAVEGAME_SETUP_LEAD(v))
 // sonicmania-mobile (#39): a direct start's setup word also carries per-run option bits in bits 21-23, which are never
 // saved (SAVEGAME_SETUP_PACK leaves them out). They need the magic only (the lead may be 0 when only options are sent).
+#define SAVEGAME_OPT_FLIGHTCANCEL          (1 << 22) // flight cancel: Down + Jump drops a Tails you control out of flight
 #define SAVEGAME_OPT_NOSIDEKICKFLIGHT      (1 << 21) // #41: sidekick flight assist off: an AI sidekick Tails does not fly
 #define SAVEGAME_SETUP_HASMAGIC(v) (((v) & 0xFF000000) == SAVEGAME_SETUP_MAGIC)
 #define SAVEGAME_SETUP_OPTIONS(v)  (SAVEGAME_SETUP_HASMAGIC(v) ? ((v) & (7 << 21)) : 0)

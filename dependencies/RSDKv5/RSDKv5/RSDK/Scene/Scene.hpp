@@ -185,6 +185,9 @@ void SM_SetLooseCamera(int32 on);
 extern int32 smNoFlightAssist;
 extern int32 smEmeralds;
 void SM_SetNoFlightAssist(int32 on);
+// sonicmania-mobile: flight cancel (Down + Jump while Tails flies drops him out of flight), off by default; the game reads it with GetVideoSetting(0x5C07)
+extern int32 smFlightCancel;
+void SM_SetFlightCancel(int32 on);
 extern int32 smLooseCamera;
 // sonicmania-mobile: portrait touch menus. The shell sets a portrait screen size (and, on SDL2, the window
 // size that fills the display); the menu scene then runs full screen at that size. smMenuActive says what is

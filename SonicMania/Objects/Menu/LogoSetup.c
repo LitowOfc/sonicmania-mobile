@@ -62,6 +62,7 @@ static void LogoSetup_DirectStart_Go(bool32 success)
 
     // the options are per run: they are not part of the save
     globals->noSidekickFlight = (SAVEGAME_SETUP_OPTIONS(setupWord) & SAVEGAME_OPT_NOSIDEKICKFLIGHT) != 0;
+    RSDK.SetVideoSetting(0x5C07, (SAVEGAME_SETUP_OPTIONS(setupWord) & SAVEGAME_OPT_FLIGHTCANCEL) != 0);
 
     TimeAttackData_Clear();
     globals->gameMode   = MODE_MANIA;
