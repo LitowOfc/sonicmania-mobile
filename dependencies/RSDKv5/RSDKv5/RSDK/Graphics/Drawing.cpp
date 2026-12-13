@@ -454,6 +454,7 @@ void RSDK::SetVideoSetting(int32 id, int32 value)
     bool32 boolVal = value;
     switch (id) {
         case 0x5C04: smEmeralds = value; return; // sonicmania-mobile: the game's collected chaos emeralds
+        case 0x5C05: SM_ReportSkip(value); return; // sonicmania-mobile: a live Start skip point (SM_SKIP_*)
 
         case VIDEOSETTING_WINDOWED:
             if (videoSettings.windowed != boolVal) {

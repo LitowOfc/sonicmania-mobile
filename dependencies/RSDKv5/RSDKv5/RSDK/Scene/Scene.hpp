@@ -201,6 +201,15 @@ extern int32 smInLevel; // a Mania / Encore Mode stage is running
 extern int32 smHostPause;
 void SM_SetHostPause(int32 on);
 bool32 SM_InPlay();
+// sonicmania-mobile: what Start would skip now, so a host without a Start button of the game's own (its Start opens the host pause)
+// can offer a skip button. The game reports a live skip point with SetVideoSetting(0x5C05, kind) from its update, every frame it is
+// live; the engine takes the frame's report when it reads input, so a point that stops reporting is gone a frame later.
+// SM_Skip() then gives the game one Start press (controllers ANY and P1) on the next frame, past the host pause's Start filter.
+// Kinds (the game's SM_SKIP_*): 0 none, 1 a cutscene, 2 the act results tally, 3 the credits.
+void SM_ReportSkip(int32 kind);
+int32 SM_SkipKind();
+void SM_Skip();
+bool32 SM_PollSkip(); // Input.cpp, once a frame: takes the frame's report; true = give Start this frame
 #if RETRO_RENDERDEVICE_SDL2 || RETRO_RENDERDEVICE_EGL
 void SM_UpdateViewport(); // SDL2RenderDevice.cpp / EGLRenderDevice.cpp: picture rectangle after a size change
 #endif

@@ -298,6 +298,11 @@ extern GlobalVariables *globals;
 #define isMainGameMode() (globals->gameMode == MODE_NOSAVE || globals->gameMode == MODE_MANIA)
 #endif
 
+// sonicmania-mobile: the game reports a live Start skip point to the engine (SetVideoSetting), every frame it is live, so a host whose
+// Start opens its own pause can offer a skip button (the engine's SM_ReportSkip / SM_SKIP_*)
+#define SM_VIDEOSETTING_SKIP (0x5C05)
+enum SMSkipKind { SM_SKIP_NONE, SM_SKIP_CUTSCENE, SM_SKIP_RESULTS, SM_SKIP_CREDITS };
+
 // used mainly for cutscenes
 #define MANIA_GET_PLAYER(p1, p2, cam)                                                                                                                \
     EntityPlayer *p1  = RSDK_GET_ENTITY(SLOT_PLAYER1, Player);                                                                                       \
