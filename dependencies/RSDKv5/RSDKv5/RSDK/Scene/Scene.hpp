@@ -187,7 +187,7 @@ extern int32 smEmeralds;
 void SM_SetNoFlightAssist(int32 on);
 // sonicmania-mobile: flight cancel (Down + Jump while Tails flies drops him out of flight), off by default; the game reads it with GetVideoSetting(0x5C07)
 extern int32 smFlightCancel;
-extern int32 smSwapStyle; // the game's swap style (0 none, 1 free, 2 Encore), reported with SetVideoSetting(0x5C08) whenever a setup is applied
+extern int32 smSwapStyle; // the game's swap style (-1 not told yet, 0 none, 1 free, 2 Encore), reported with SetVideoSetting(0x5C08) whenever a setup is applied
 void SM_SetFlightCancel(int32 on);
 extern int32 smLooseCamera;
 // sonicmania-mobile: portrait touch menus. The shell sets a portrait screen size (and, on SDL2, the window
