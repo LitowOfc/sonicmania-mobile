@@ -456,6 +456,7 @@ void RSDK::SetVideoSetting(int32 id, int32 value)
     switch (id) {
         case 0x5C04: smEmeralds = value; return; // sonicmania-mobile: the game's collected chaos emeralds
         case 0x5C07: smFlightCancel = value ? 1 : 0; return; // sonicmania-mobile: flight cancel
+        case 0x5C08: smSwapStyle = value; return; // sonicmania-mobile: the swap style the running game plays under (SwapStyles)
         case 0x5C06: SM_ReportBoss(value); return; // sonicmania-mobile: a boss fight runs (the boss music is on)
         case 0x5C05: SM_ReportSkip(value); return; // sonicmania-mobile: a live Start skip point (SM_SKIP_*)
 
