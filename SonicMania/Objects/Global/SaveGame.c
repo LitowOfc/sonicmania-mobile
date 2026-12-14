@@ -631,7 +631,7 @@ int32 SaveGame_GetResumeIndex(SaveRAM *saveRAM, int32 zoneID, bool32 encore, int
 
 // sonicmania-mobile (#37): load the slot's play setup into the globals. Returns false (and leaves playerID alone)
 // for a save without one; the swap style then follows the mode's own rules.
-bool32 SaveGame_ApplySetup(SaveRAM *saveRAM)
+static bool32 SaveGame_ApplySetupInner(SaveRAM *saveRAM)
 {
     globals->swapStyle    = globals->gameMode == MODE_ENCORE ? SWAPSTYLE_ENCORE : SWAPSTYLE_NONE;
     globals->encoreLevels = false;
@@ -659,6 +659,15 @@ bool32 SaveGame_ApplySetup(SaveRAM *saveRAM)
         globals->characterFlags = 0;
     }
     return true;
+}
+
+// the swap style the game now plays under is told to the host too (SM_VIDEOSETTING_SWAP), whoever chose it: the app's setup word or the
+// game's own menu, so a host button that follows it (SWAP) is right on both starts
+bool32 SaveGame_ApplySetup(SaveRAM *saveRAM)
+{
+    bool32 valid = SaveGame_ApplySetupInner(saveRAM);
+    RSDK.SetVideoSetting(SM_VIDEOSETTING_SWAP, globals->swapStyle);
+    return valid;
 }
 
 // sonicmania-mobile (#39): a setup word from outside (direct start v2) corrected by the rules the menus allow: characters

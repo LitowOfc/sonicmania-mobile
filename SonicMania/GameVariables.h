@@ -303,6 +303,9 @@ extern GlobalVariables *globals;
 #define SM_VIDEOSETTING_SKIP (0x5C05)
 // sonicmania-mobile: a boss fight runs (SetVideoSetting 1 / 0), told from the boss music by Music.c; the engine's SM_ReportBoss
 #define SM_VIDEOSETTING_BOSS (0x5C06)
+// sonicmania-mobile: the swap style the running game plays under (SwapStyles, SetVideoSetting), told once a setup is applied; the engine
+// keeps it (smSwapStyle) for a host that shows a SWAP button only when a swap would work
+#define SM_VIDEOSETTING_SWAP (0x5C08)
 enum SMSkipKind { SM_SKIP_NONE, SM_SKIP_CUTSCENE, SM_SKIP_RESULTS, SM_SKIP_CREDITS };
 
 // used mainly for cutscenes
